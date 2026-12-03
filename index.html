@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repostería Josue</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #b8ecff;
+            color: #174a63;
+            text-align: center;
+        }
+
+        header {
+            background: #75d5f5;
+            padding: 30px;
+            border-bottom: 4px solid #174a63;
+        }
+
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            border: 4px solid #174a63;
+            border-radius: 50%;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 0;
+            background: #75d5f5;
+        }
+
+        .menu a {
+            flex: 1;
+            color: #174a63;
+            text-decoration: none;
+            padding: 16px 10px;
+            font-size: 19px;
+            font-weight: bold;
+            border-right: 2px solid #b8ecff;
+            transition: 0.2s;
+        }
+
+        .menu a:last-child {
+            border-right: none;
+        }
+
+        .menu a:hover {
+            transform: scale(1.04);
+            background: #e8faff;
+        }
+
+        .inicio {
+            padding: 20px;
+        }
+
+        .inicio h2 {
+            font-size: 32px;
+        }
+
+        .inicio p {
+            font-size: 22px;
+        }
+
+        .contactos {
+            padding: 10px;
+        }
+
+        .contactos h3 {
+            font-size: 24px;
+        }
+
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cuadro {
+            background: white;
+            color: #174a63;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+            padding: 25px 20px;
+            border: 3px solid #75d5f5;
+            border-radius: 15px;
+            flex: 1 1 220px;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+
+        .cuadro:hover {
+            transform: scale(1.04);
+            background: #f5fcff;
+        }
+
+        .imagen-cuadro {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .apartado {
+            margin: 25px;
+            padding: 30px 15px;
+            background: white;
+            border: 3px solid #75d5f5;
+            border-radius: 15px;
+            scroll-margin-top: 15px;
+        }
+
+        .apartado h2 {
+            font-size: 30px;
+        }
+
+        .apartado p {
+            font-size: 20px;
+        }
+
+        footer {
+            padding: 20px;
+            background: #75d5f5;
+            border-top: 4px solid #174a63;
+            font-size: 16px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 8px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                width: 130px;
+                height: 130px;
+            }
+
+            .encabezado h1 {
+                font-size: 27px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                flex: 1 1 40%;
+                box-sizing: border-box;
+                padding: 12px 5px;
+                font-size: 16px;
+            }
+
+            .inicio h2 {
+                font-size: 25px;
+            }
+
+            .inicio p {
+                font-size: 18px;
+            }
+
+            .categorias {
+                padding: 15px;
+            }
+
+            .cuadro {
+                flex-basis: 100%;
+            }
+
+            .imagen-cuadro {
+                height: 260px;
+            }
+
+            .apartado {
+                margin: 15px;
+                padding: 20px 10px;
+            }
+
+            .apartado h2 {
+                font-size: 25px;
+            }
+
+            .apartado p {
+                font-size: 18px;
+            }
+        }
+        
+.aviso-importante {
+    background: #fff0f0;
+    color: #d60000;
+    border: 3px solid #d60000;
+    padding: 18px;
+    margin: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+    </style>
+</head>
+
+<body>
+
+
+
+    <header id="inicio">
+        <div class="encabezado">
+            <img src="logo_nuevo.png.png"
+                 alt="Logo de Repostería Josue"
+                 class="logo">
+            <h1>Repostería Josue</h1>
+        </div>
+    </header>
+
+   <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="pasteles.html">Pasteles</a>
+    <a href="postres.html">Postres</a>
+    <a href="disenos.html">Diseños</a>
+</nav>
+
+<div class="aviso-importante">
+    ⚠️ AVISO IMPORTANTE: Cada pastel o diseño de pastel, ya sea para celebraciones o cualquier otra ocasión, debe encargarse y pagarse con 3 a 4 días de anticipación.
+</div>
+
+    <section class="inicio">
+        <h2>Bienvenido a Repostería Josue 💙</h2>
+        <p>Listos para atenderle amablemente. Dios lo bendiga. 🙏</p>
+
+        <div class="contactos">
+            <h3>📞 Contáctanos</h3>
+            <p>WhatsApp 📱: +504 9582-7807</p>
+            <p>Si tienes alguna sugerencia o queja sobre la página,
+               nos puedes escribir aquí.</p>
+        </div>
+    </section>
+
+    <!-- CUADROS DE INICIO -->
+
+    <section class="categorias">
+
+        <a href="pasteles.html" class="cuadro">
+            <img src="pasteles.jpg.png"
+                 alt="Pasteles"
+                 class="imagen-cuadro">
+            <span>🍰 Pasteles</span>
+        </a>
+
+       
+<a href="postres.html" class="cuadro">
+    <img src="postres.jpg"
+         alt="Postres"
+         class="imagen-cuadro">
+    <span>🧁 Postres</span>
+</a>
+
+
+        <a href="disenos.html" class="cuadro">
+            <img src="disenos.jpg.jpg"
+                 alt="Diseños personalizados"
+                 class="imagen-cuadro">
+            <span>🎨 Diseños</span>
+        </a>
+
+    </section>
+
+    <footer>
+        <p>Repostería Josue 💙</p>
+        <p>Gracias por visitarnos.</p>
+    </footer>
+
+</body>
+</html>

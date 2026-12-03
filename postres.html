@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postres | Repostería Josue</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #b8ecff;
+            color: #174a63;
+            text-align: center;
+        }
+
+        header {
+            background: #75d5f5;
+            padding: 25px;
+            border-bottom: 4px solid #174a63;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        nav {
+            display: flex;
+            background: #75d5f5;
+        }
+
+        nav a {
+            flex: 1;
+            padding: 16px 8px;
+            color: #174a63;
+            text-decoration: none;
+            font-weight: bold;
+            border-right: 2px solid #b8ecff;
+        }
+
+        nav a:hover {
+            background: #e8faff;
+        }
+
+        .aviso-importante {
+            background: #fff0f0;
+            color: #d60000;
+            border: 3px solid #d60000;
+            padding: 18px;
+            margin: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .contenido {
+            margin: 25px;
+            padding: 25px;
+            background: white;
+            border: 3px solid #75d5f5;
+            border-radius: 15px;
+        }
+
+        .grupo {
+            margin: 30px 0;
+        }
+
+        .volver {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 10px;
+            background: #75d5f5;
+            color: #174a63;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 20px;
+            background: #75d5f5;
+            border-top: 4px solid #174a63;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 27px;
+            }
+
+            nav a {
+                padding: 12px 4px;
+                font-size: 13px;
+            }
+
+            .contenido {
+                margin: 12px;
+                padding: 12px;
+            }
+
+            .aviso-importante {
+                font-size: 15px;
+            }
+        }
+        
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+.logo {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    border: 4px solid #174a63;
+    border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 130px;
+        height: 130px;
+    }
+
+    .encabezado h1 {
+        font-size: 27px;
+    }
+}
+
+/* Animación para los elementos clicables */
+nav a,
+.volver {
+    transition: transform 0.2s ease;
+}
+
+nav a:hover,
+.volver:hover {
+    transform: scale(1.04);
+}
+
+nav a:active,
+.volver:active {
+    transform: scale(1.04);
+}
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+    justify-content: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.producto {
+    background: white;
+    border: 2px solid #75d5f5;
+    border-radius: 15px;
+    padding: 18px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 10px #00000018;
+}
+
+.producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.precio {
+    font-weight: bold;
+}
+
+.boton-whatsapp {
+    display: block;
+    background: #25d366;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+    </style>
+</head>
+
+<body>
+
+ 
+<header>
+    <div class="encabezado">
+        <img src="logo_nuevo.png.png"
+             alt="Logo de Repostería Josue"
+             class="logo">
+
+        <h1>🧁 Nuestros Postres</h1>
+    </div>
+</header>
+   
+        
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="pasteles.html">Pasteles</a>
+        <a href="postres.html">Postres</a>
+        <a href="disenos.html">Diseños</a>
+    </nav>
+
+    <div class="aviso-importante">
+        ⚠️ IMPORTANTE: Cada pastel o diseño de pastel,
+        ya sea para celebraciones o cualquier otra ocasión,
+        debe encargarse y pagarse con una semana de anticipación.
+    </div>
+
+    <main class="contenido">
+        <h2>🍮 Descubre nuestros postres</h2>
+        <p>Delicias preparadas con cariño para compartir en familia o disfrutar personalmente.</p>
+
+        <div class="productos" id="listaProductos"></div>
+
+        <a href="index.html" class="volver">← Volver a Inicio</a>
+    </main>
+
+    <footer>
+        <p>Repostería Josue 💙</p>
+        <p>Listos para atenderle amablemente. Dios lo bendiga. 🙏</p>
+    </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCnitvTjs8WeGBBSkMEgsMUkD28MTstOIsA",
+    authDomain: "reposteria-josue.firebaseapp.com",
+    projectId: "reposteria-josue",
+    storageBucket: "reposteria-josue.firebasestorage.app",
+    messagingSenderId: "458855352987",
+    appId: "1:458855352987:web:7f8f2f7b127924ce56943e"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function cargarPostres() {
+    const lista = document.getElementById("listaProductos");
+
+    try {
+        const consulta = query(
+            collection(db, "productos"),
+            where("categoria", "==", "postres")
+        );
+
+        const resultado = await getDocs(consulta);
+        lista.innerHTML = "";
+
+        resultado.forEach((documento) => {
+            const producto = documento.data();
+            const tarjeta = document.createElement("div");
+
+            tarjeta.className = "producto";
+            tarjeta.innerHTML = `
+                ${producto.imagen ? `<img src="${producto.imagen}" alt="Postre">` : ""}
+                <h3></h3>
+                <p class="precio"></p>
+                <a class="boton-whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   Encargar por WhatsApp
+                </a>
+            `;
+
+            tarjeta.querySelector("h3").textContent = producto.nombre;
+            tarjeta.querySelector(".precio").textContent =
+                "Precio: " + producto.precio;
+
+            tarjeta.querySelector("a").href =
+                "https://wa.me/50495827807?text=" +
+                encodeURIComponent("Hola, quiero encargar " + producto.nombre);
+
+            lista.appendChild(tarjeta);
+        });
+    } catch (error) {
+        console.error("Error al cargar postres:", error);
+        lista.textContent = "No se pudieron cargar los productos.";
+    }
+}
+
+cargarPostres();
+</script>
+</body>
+</html>

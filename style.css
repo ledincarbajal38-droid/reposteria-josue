@@ -1,0 +1,20 @@
+body {
+  margin: 20px;
+}
+   
+/* Efecto de crecimiento para los elementos clicables */
+button,
+a {
+    transition: transform 0.2s ease;
+}
+
+button:hover,
+a:hover {
+    transform: scale(1.04);
+}
+
+button:active,
+a:active {
+    transform: scale(1.04);
+}
+       
